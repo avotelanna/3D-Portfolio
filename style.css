@@ -1,0 +1,903 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #f2f2f2;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #c6ff00;
+}
+
+.navigation {
+    display: flex;
+    gap: 35px;
+}
+
+.navigation a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .3s;
+}
+
+.navigation a:hover {
+    color: #c6ff00;
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: 0;
+}
+
+.hero {
+    min-height: 680px;
+    height: calc(100vh - 85px);
+    max-height: 900px;
+    padding: 80px 7% 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+}
+
+.eyebrow,
+.section-label {
+    color: #c6ff00;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 9vw, 130px);
+    line-height: .88;
+    letter-spacing: -7px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: #c6ff00;
+}
+
+.hero-description {
+    color: #999;
+    max-width: 400px;
+    line-height: 1.7;
+    margin: 35px 0;
+    font-size: 15px;
+}
+
+.main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 17px 25px;
+    background: #c6ff00;
+    color: #101010;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.model-container {
+    position: absolute;
+    width: 55%;
+    height: 85%;
+    right: 0;
+    top: 5%;
+}
+
+#modelViewer {
+    width: 100%;
+    height: 100%;
+}
+
+.model-hint {
+    position: absolute;
+    bottom: 45px;
+    right: 12%;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #777;
+    pointer-events: none;
+}
+
+.model-number {
+    position: absolute;
+    top: 20px;
+    right: 12%;
+    font-size: 11px;
+    color: #c6ff00;
+    pointer-events: none;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.section {
+    padding: 130px 7%;
+    border-top: 1px solid #292929;
+}
+
+.section h2 {
+    font-size: clamp(35px, 6vw, 75px);
+    margin-bottom: 30px;
+}
+
+.section > p:not(.section-label) {
+    color: #999;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.skills-list span {
+    padding: 17px 23px;
+    border: 1px solid #383838;
+    color: #c6ff00;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.contacts a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #c6ff00;
+}
+
+footer {
+    padding: 30px 7%;
+    border-top: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .header {
+        height: 70px;
+    }
+
+    .menu-button {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .menu-button span {
+        width: 25px;
+        height: 2px;
+        background: #c6ff00;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #181818;
+        padding: 30px 7%;
+        flex-direction: column;
+        gap: 25px;
+        z-index: 9;
+    }
+
+    .navigation.open {
+        display: flex;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 850px;
+        padding: 65px 7%;
+        align-items: flex-start;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 15vw, 90px);
+        letter-spacing: -4px;
+    }
+
+    .model-container {
+        width: 100%;
+        height: 420px;
+        top: 370px;
+        right: 0;
+    }
+
+    .hero-bottom {
+        bottom: 20px;
+        font-size: 8px;
+    }
+
+    .section {
+        padding: 85px 7%;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+/* Подпись 3D-модели */
+.model-container {
+    position: absolute;
+}
+
+.model-label {
+    position: absolute;
+    left: 30px;
+    bottom: 55px;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.model-container:hover .model-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.model-category {
+    color: #c6ff00;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.model-label h3 {
+    color: #fff;
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.model-label p {
+    color: #999;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .model-label {
+        opacity: 1;
+        left: 15px;
+        bottom: 45px;
+    }
+}
+
+/* ===== PROJECTS GALLERY ===== */
+
+.projects-description {
+    color: #999;
+    margin-top: 15px;
+}
+
+/* Фильтры */
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+.filter-button {
+    background: transparent;
+    color: #999;
+    border: 1px solid #383838;
+    padding: 12px 22px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-button:hover,
+.filter-button.active {
+    background: #c6ff00;
+    border-color: #c6ff00;
+    color: #080808;
+}
+
+/* Сетка карточек */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Карточка */
+.project-card {
+    min-width: 0;
+    background: #111;
+    border: 1px solid #292929;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.project-card:hover {
+    border-color: #c6ff00;
+    transform: translateY(-5px);
+}
+
+/* Превью */
+.project-preview {
+    position: relative;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #191919;
+    background-image:
+        linear-gradient(rgba(198,255,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(198,255,0,0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.project-preview::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(198,255,0,0.25);
+    border-radius: 50%;
+}
+
+.project-preview span {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: #c6ff00;
+    font-size: 12px;
+}
+
+.project-preview p {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* Разные оттенки превью */
+.preview-tree {
+    background-color: #101810;
+}
+
+.preview-hut {
+    background-color: #1b1511;
+}
+
+.preview-city {
+    background-color: #14171b;
+}
+
+.preview-idols {
+    background-color: #19151d;
+}
+
+/* Подписи */
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px;
+}
+
+.project-type {
+    color: #c6ff00;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.project-info h3 {
+    color: #fff;
+    font-size: 20px;
+    margin: 8px 0 0;
+}
+
+.project-arrow {
+    color: #c6ff00;
+    font-size: 25px;
+    transition: transform 0.3s;
+}
+
+.project-card:hover .project-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* Скрытие карточек при фильтрации */
+.project-card.hidden {
+    display: none;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-preview {
+        height: 230px;
+    }
+
+    .project-filters {
+        gap: 8px;
+    }
+
+    .filter-button {
+        padding: 10px 14px;
+    }
+}
+
+/* Изображения в карточках проектов */
+.project-preview img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-preview img {
+    transform: scale(1.05);
+}
+
+/* Затемнение для читаемости надписей */
+.project-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.75),
+        transparent 65%
+    );
+    z-index: 1;
+}
+
+.project-preview span,
+.project-preview p {
+    z-index: 2;
+}
+
+/* Всплывающее окно проекта */
+.project-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.project-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+    background: #c6ff00;
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-viewer {
+    width: 100%;
+    height: 500px;
+    background: #050505;
+}
+
+.modal-info {
+    padding: 25px 30px 30px;
+}
+
+.modal-category {
+    color: #c6ff00;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.modal-info h2 {
+    color: white;
+    margin: 10px 0;
+}
+
+.modal-info p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .modal-viewer {
+        height: 350px;
+    }
+
+    .modal-info {
+        padding: 20px;
+    }
+}
+
+/* SKILLS */
+
+.skills-description {
+    color: #999;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-top: 15px;
+    margin-bottom: 45px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-category {
+    position: relative;
+    padding: 30px;
+    min-height: 230px;
+    background: #111;
+    border: 1px solid #292929;
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.skill-category:hover {
+    border-color: #c6ff00;
+    transform: translateY(-5px);
+}
+
+.skill-number {
+    color: #c6ff00;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.skill-category h3 {
+    color: #fff;
+    font-size: 20px;
+    margin: 25px 0;
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-items span {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 10px 12px;
+    border: 1px solid #333;
+    transition: 0.3s ease;
+}
+
+.skill-items span:hover {
+    color: #c6ff00;
+    border-color: #c6ff00;
+}
+
+@media (max-width: 900px) {
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-category {
+        min-height: auto;
+    }
+}
+
+/* ===================================
+   ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
+=================================== */
+
+/* Кнопка переключения темы */
+.theme-button {
+    background: transparent;
+    color: #c6ff00;
+    border: 1px solid #c6ff00;
+    padding: 10px 15px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-button:hover {
+    background: #c6ff00;
+    color: #101010;
+}
+
+/* Плавная смена оформления */
+body,
+.header,
+.section,
+footer,
+.skill-category,
+.project-card,
+.modal-content,
+.navigation {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* ===== СВЕТЛАЯ ТЕМА ===== */
+
+html[data-theme="light"] body {
+    background: #f3f3ed;
+    color: #171717;
+}
+
+html[data-theme="light"] .header {
+    background: #f3f3ed;
+    border-color: #d8d8d0;
+}
+
+html[data-theme="light"] .logo {
+    color: #171717;
+}
+
+html[data-theme="light"] .navigation a {
+    color: #555;
+}
+
+html[data-theme="light"] .navigation a:hover {
+    color: #657D00;
+}
+
+html[data-theme="light"] .theme-button {
+    color: #657D00;
+    border-color: #657D00;
+}
+
+html[data-theme="light"] .theme-button:hover {
+    background: #c6ff00;
+    color: #171717;
+}
+
+html[data-theme="light"] .hero-description,
+html[data-theme="light"] .section > p:not(.section-label),
+html[data-theme="light"] .skills-description,
+html[data-theme="light"] .projects-description {
+    color: #666;
+}
+
+html[data-theme="light"] .section {
+    border-color: #d8d8d0;
+}
+
+html[data-theme="light"] .section h2 {
+    color: #171717;
+}
+
+html[data-theme="light"] .hero-bottom {
+    color: #777;
+}
+
+/* Карточки навыков */
+html[data-theme="light"] .skill-category {
+    background: #fff;
+    border-color: #deded6;
+}
+
+html[data-theme="light"] .skill-category h3 {
+    color: #171717;
+}
+
+html[data-theme="light"] .skill-items span {
+    color: #555;
+    border-color: #d8d8d0;
+}
+
+html[data-theme="light"] .skill-items span:hover {
+    color: #657D00;
+    border-color: #657D00;
+}
+
+/* Карточки проектов */
+html[data-theme="light"] .project-card {
+    background: #fff;
+    border-color: #deded6;
+}
+
+html[data-theme="light"] .project-info h3 {
+    color: #171717;
+}
+
+html[data-theme="light"] .filter-button {
+    color: #555;
+    border-color: #ccc;
+}
+
+html[data-theme="light"] .filter-button.active,
+html[data-theme="light"] .filter-button:hover {
+    background: #c6ff00;
+    color: #171717;
+    border-color: #c6ff00;
+}
+
+/* Контакты */
+html[data-theme="light"] .contacts a {
+    color: #657D00;
+}
+
+/* Подвал */
+html[data-theme="light"] footer {
+    background: #f3f3ed;
+    border-color: #d8d8d0;
+    color: #666;
+}
+
+/* Мобильное меню */
+@media (max-width: 768px) {
+    html[data-theme="light"] .navigation {
+        background: #f3f3ed;
+    }
+}
+
+/* Всплывающее окно */
+html[data-theme="light"] .modal-content {
+    background: #f3f3ed;
+    border-color: #d8d8d0;
+}
+
+html[data-theme="light"] .modal-info h2 {
+    color: #171717;
+}
+
+html[data-theme="light"] .modal-info p {
+    color: #666;
+}
+
+/* 3D-просмотрщики остаются тёмными */
+html[data-theme="light"] .modal-viewer {
+    background: #050505;
+}
+/* Улучшение контраста в светлой теме */
+
+html[data-theme="light"] .section-label {
+    color: #526600;
+    font-weight: 700;
+}
+
+html[data-theme="light"] .eyebrow {
+    color: #526600;
+}
+
+html[data-theme="light"] .hero h1 span {
+    color: #526600;
+}
+
+html[data-theme="light"] .section h2 {
+    color: #171717;
+}
+
+html[data-theme="light"] .skills-description,
+html[data-theme="light"] .projects-description,
+html[data-theme="light"] .hero-description {
+    color: #444444;
+}
+/* Закреплённая шапка */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #101010;
+}
+/* Положение 3D-модели на телефонах */
+@media (max-width: 768px) {
+    .model-container {
+        position: absolute;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 420px;
+        top: 370px;
+    }
+
+    #modelViewer {
+        width: 100%;
+        height: 100%;
+    }
+}

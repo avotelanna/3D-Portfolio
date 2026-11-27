@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3D-портфолио Анны Налетовой">
+    <title>Anna Naletova — 3D Artist</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="#home" class="logo">AN<span>.</span></a>
+
+        <nav class="navigation" id="navigation">
+            <a href="#home">Главная</a>
+            <a href="#about">Обо мне</a>
+            <a href="#skills">Навыки</a>
+            <a href="#projects">Проекты</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <button class="theme-button" id="themeToggle" aria-label="Переключить тему">
+    LIGHT MODE
+</button>
+
+        <button class="menu-button" id="menuButton"
+                aria-label="Открыть меню"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="eyebrow">PORTFOLIO / 2026</p>
+
+                <h1>
+                    ANNA<br>
+                    <span>NALETOVA</span>
+                </h1>
+
+                <p class="hero-description">
+                    3D ARTIST — создание трёхмерных объектов,
+                    персонажей и игровых миров.
+                </p>
+
+                <a href="#projects" class="main-button">
+                    Смотреть проекты <span>↗</span>
+                </a>
+            </div>
+
+            
+<div class="model-container">
+    <div id="modelViewer"></div>
+
+    <div class="model-label">
+        <span class="model-category">3D ENVIRONMENT</span>
+        <h3>MYSTICAL TREE</h3>
+        <p>Interactive 3D model</p>
+    </div>
+
+    <p class="model-hint">DRAG TO ROTATE — SCROLL TO ZOOM</p>
+    <span class="model-number">01 / 3D OBJECT</span>
+</div>
+
+
+            <div class="hero-bottom">
+                <span>3D MODELING</span>
+                <span>BLENDER</span>
+                <span>VISUALIZATION</span>
+            </div>
+
+        </section>
+
+        <section class="about section" id="about">
+            <p class="section-label">01 / ABOUT</p>
+            <h2>ОБО МНЕ</h2>
+            <p>
+                Я студентка направления прикладной информатики в дизайне, занимаюсь
+                3D-моделированием и созданием игровых пространств.
+                Мне интересно создавать необычные объекты
+                и атмосферные миры, сочетая техническую работу
+                с художественным подходом.
+            </p>
+        </section>
+
+<section class="skills section" id="skills">
+
+    <p class="section-label">02 / SKILLS</p>
+    <h2>НАВЫКИ И ИНСТРУМЕНТЫ</h2>
+
+    <p class="skills-description">
+        Программы и инструменты, которые я использую
+        в работе над своими проектами.
+    </p>
+
+    <div class="skills-grid">
+
+        <!-- 3D И WEB -->
+        <div class="skill-category">
+            <span class="skill-number">01</span>
+            <h3>3D & WEB</h3>
+
+            <div class="skill-items">
+                <span>BLENDER</span>
+                <span>ADOBE DREAMWEAVER</span>
+            </div>
+        </div>
+
+        <!-- ГРАФИЧЕСКИЙ ДИЗАЙН -->
+        <div class="skill-category">
+            <span class="skill-number">02</span>
+            <h3>GRAPHIC DESIGN</h3>
+
+            <div class="skill-items">
+                <span>ADOBE PHOTOSHOP</span>
+                <span>ADOBE ILLUSTRATOR</span>
+                <span>ADOBE INDESIGN</span>
+            </div>
+        </div>
+
+        <!-- MOTION И UI/UX -->
+        <div class="skill-category">
+            <span class="skill-number">03</span>
+            <h3>MOTION & UI/UX</h3>
+
+            <div class="skill-items">
+                <span>ADOBE AFTER EFFECTS</span>
+                <span>ADOBE PREMIERE PRO</span>
+                <span>FIGMA</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+        
+<section class="projects section" id="projects">
+    <p class="section-label">03 / SELECTED WORKS</p>
+    <h2>МОИ ПРОЕКТЫ</h2>
+    <p class="projects-description">
+        Коллекция моих 3D-работ и визуальных экспериментов.
+    </p>
+
+    <!-- Фильтр проектов -->
+    <div class="project-filters">
+        <button class="filter-button active" data-filter="all">ВСЕ</button>
+        <button class="filter-button" data-filter="objects">3D OBJECTS</button>
+        <button class="filter-button" data-filter="locations">GAME LOCATIONS</button>
+    </div>
+
+    <!-- Карточки проектов -->
+    <div class="projects-grid">
+
+        <article class="project-card" data-category="objects">
+            <<div class="project-preview preview-tree">
+    <img src="images/tree.png" alt="Мистическое дерево">
+    <span>01</span>
+    <p>MYSTICAL TREE</p>
+</div>
+            <div class="project-info">
+                <div>
+                    <span class="project-type">3D OBJECT</span>
+                    <h3>Mystical Tree</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card" data-category="locations">
+            <div class="project-preview preview-hut">
+    <img src="images/hut.png" alt="Дом Бабы-яги">
+    <span>02</span>
+    <p>BABA YAGA'S HUT</p>
+</div>
+            <div class="project-info">
+                <div>
+                    <span class="project-type">GAME LOCATION</span>
+                    <h3>Baba Yaga's Hut</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card" data-category="locations">
+            <div class="project-preview preview-city">
+    <img src="images/city.png" alt="Городская локация">
+    <span>03</span>
+    <p>ANCIENT CITY</p>
+</div>
+            <div class="project-info">
+                <div>
+                    <span class="project-type">GAME LOCATION</span>
+                    <h3>Ancient City</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+        <article class="project-card" data-category="objects">
+            <div class="project-preview preview-idols">
+    <img src="images/idols.png" alt="Идолы славянских богов">
+    <span>04</span>
+    <p>SLAVIC GODS</p>
+</div>
+            <div class="project-info">
+                <div>
+                    <span class="project-type">3D OBJECT</span>
+                    <h3>Slavic Gods</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+        <section class="contacts section" id="contacts">
+            <p class="section-label">04 / CONTACTS</p>
+            <h2>ДАВАЙТЕ СОЗДАВАТЬ</h2>
+            <p>По вопросам сотрудничества и общения:</p>
+            <a href="mailto:haletovaanna@gmail.com">
+                haletovaanna@gmail.com
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>© 2026 ANNA NALETOVA</span>
+        <span>CREATED WITH AI · HTML · CSS · JAVASCRIPT · THREE.JS</span>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+
+<!-- Окно просмотра 3D-проекта -->
+<div class="project-modal" id="projectModal">
+    <div class="modal-content">
+
+        <button class="modal-close" id="modalClose">&times;</button>
+
+        <div class="modal-viewer" id="modalViewer"></div>
+
+        <div class="modal-info">
+            <span class="modal-category">3D ENVIRONMENT</span>
+            <h2 id="modalTitle">MYSTICAL TREE</h2>
+            <p id="modalDescription">
+                Интерактивная 3D-модель мистического дерева.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+
+</body>
+</html>
